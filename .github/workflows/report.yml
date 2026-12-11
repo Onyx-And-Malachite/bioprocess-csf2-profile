@@ -24,10 +24,23 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate profile and risk register
-        run: python tools/gap_report.py --check
+        run: |
+          set -o pipefail
+          if ! python tools/gap_report.py --check 2>&1 | tee validation.log; then
+            {
+              echo "## Validation failed"
+              echo ""
+              echo "The input data has an error, so no report was generated. Fix the line below and commit again."
+              echo ""
+              echo '```'
+              cat validation.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Generate gap report
-        run: python tools/gap_report.py
+        run: python tools/gap_report.py --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4

@@ -12,6 +12,8 @@ What it does
 Usage
   python tools/gap_report.py            # validate + generate report
   python tools/gap_report.py --check    # validate only (used in CI)
+  python tools/gap_report.py --summary FILE   # also append a short summary (used for
+                                              # the GitHub Actions run page)
 """
 import argparse
 import csv
@@ -192,9 +194,46 @@ def write_report(profile, summary, risks):
     (OUT_DIR / "gap-report.md").write_text("\n".join(lines))
 
 
+def write_summary(summary, risks, subcats, path):
+    """Short Markdown summary for the GitHub Actions run page ($GITHUB_STEP_SUMMARY)."""
+    risk_count = defaultdict(int)
+    for r in risks:
+        for ref in r["refs"]:
+            risk_count[ref] += 1
+    ranked = sorted(
+        subcats,
+        key=lambda s: ((s["target"] - s["current"]) * (risk_count[s["id"]] + 1), s["target"] - s["current"]),
+        reverse=True,
+    )
+    overall_cur = sum(s["current"] for s in subcats) / len(subcats)
+    overall_tgt = sum(s["target"] for s in subcats) / len(subcats)
+    lines = [
+        "## CSF 2.0 Gap Report: Results",
+        "",
+        f"Overall maturity: **{overall_cur:.2f}** current vs **{overall_tgt:.2f}** target "
+        f"(gap **{overall_tgt - overall_cur:.2f}**) across {len(subcats)} subcategories and {len(risks)} risks.",
+        "",
+        "### Gap by function",
+        "| Function | Current | Target | Gap |",
+        "|---|---|---|---|",
+    ]
+    for fn, s in summary.items():
+        lines.append(f"| {FUNCTIONS[fn]} | {s['current']:.2f} | {s['target']:.2f} | **{s['gap']:.2f}** |")
+    lines += ["", "### Top 5 priority gaps", "| Rank | ID | Current → Target | Linked risks | Gap to close |", "|---|---|---|---|---|"]
+    for i, s in enumerate(ranked[:5], 1):
+        lines.append(f"| {i} | {s['id']} | {s['current']} → {s['target']} | {risk_count[s['id']]} | {s['gap']} |")
+    lines += ["", "### Top 5 risks", "| ID | Scenario | L × I | Score | Rating |", "|---|---|---|---|---|"]
+    for r in sorted(risks, key=lambda r: r["score"], reverse=True)[:5]:
+        lines.append(f"| {r['risk_id']} | {r['threat_scenario']} | {r['likelihood']} × {r['impact']} | {r['score']} | {rating(r['score'])} |")
+    lines += ["", "Full report and chart: download the **csf2-gap-report** artifact below.", ""]
+    with open(path, "a") as f:
+        f.write("\n".join(lines))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="validate inputs only")
+    parser.add_argument("--summary", metavar="FILE", help="append a short Markdown summary to FILE")
     args = parser.parse_args()
 
     profile = load_profile()
@@ -209,6 +248,8 @@ def main():
     summary = summarize(profile["subcategories"])
     make_chart(summary, OUT_DIR / "gap-chart.png")
     write_report(profile, summary, risks)
+    if args.summary:
+        write_summary(summary, risks, profile["subcategories"], args.summary)
     print(f"[OK] Wrote {OUT_DIR / 'gap-report.md'} and gap-chart.png")
 
 

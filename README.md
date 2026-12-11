@@ -45,6 +45,29 @@ flowchart LR
 - **Scoring:** priority = (target − current) × (linked risks + 1), so gaps that drive multiple risks rank first.
 - **Maturity scale (project convention):** 1 Ad hoc · 2 Partial · 3 Implemented and documented · 4 Measured and improving. CSF 2.0 Tiers describe organization-wide rigor; this per-subcategory scale is a common practitioner approach.
 
+## Try it yourself (no install needed)
+Change one number in your browser and watch the results change. Each edit triggers the GitHub Actions workflow, which reruns the analysis and posts the results on the run page.
+
+**How to run a demo**
+1. Open the file named in the demo below and click the **pencil icon** (Edit).
+2. Make the change, then click **Commit changes**. If this isn't your repo, GitHub will create a fork and open a pull request. That works too.
+3. Go to the **Actions** tab (or the **Checks** tab on your pull request), open the newest run, and scroll to **CSF 2.0 Gap Report: Results**.
+4. Compare the results with the baseline in [`reports/gap-report.md`](reports/gap-report.md).
+
+| # | Scenario | File | Change | What you'll see |
+|---|---|---|---|---|
+| 1 | **A control improves:** QA starts reviewing audit trails | [`profile/csf2-profile.yaml`](profile/csf2-profile.yaml) | Under `id: DE.CM-03`, change `current: 2` → `current: 4` | DE.CM-03 drops off the #1 priority spot, PR.IR-01 (network segmentation) becomes #1, and the Detect gap shrinks from 2.00 to 1.50 |
+| 2 | **A risk becomes less likely:** offline backups are in place | [`risk-register/risks.csv`](risk-register/risks.csv) | On the `R-02` row, change likelihood `3` → `1` | Ransomware risk score falls from 15 to 5, its rating goes from High to Low, and it drops out of the top 5 risks |
+| 3 | **Leadership raises the bar** | [`profile/csf2-profile.yaml`](profile/csf2-profile.yaml) | Under `id: RS.MA-02`, change `target: 3` → `target: 4` | The Respond gap grows and the overall target rises |
+| 4 | **Bad data is caught** | [`risk-register/risks.csv`](risk-register/risks.csv) | On the `R-10` row, change `RC.RP-05` → `RC.RP-99` | The run fails with a red X and the message `R-10 references RC.RP-99, which is not in the profile`. No report is produced from bad input |
+
+**The logic behind the changes**
+- Risk score = likelihood × impact (each 1–5). Ratings: 20+ Critical, 15+ High, 8+ Medium, below 8 Low.
+- Gap priority = (target − current) × (number of linked risks + 1), so gaps that drive several risks rank first.
+- Validation runs before scoring: valid CSF ID format, scores 1–4, target ≥ current, no duplicates, and every risk must point to a subcategory that exists in the profile.
+
+> **Tip:** to run a demo without changing the baseline, make your edit on a new branch (GitHub offers this when you commit) and open a pull request. The results appear on the pull request, and `main` stays unchanged.
+
 ## Run it locally
 ```bash
 git clone https://github.com/Onyx-And-Malachite/bioprocess-csf2-profile.git

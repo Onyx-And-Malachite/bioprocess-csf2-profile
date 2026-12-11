@@ -1,0 +1,13 @@
+risk_id,asset,threat_scenario,gmp_impact,likelihood,impact,csf_refs,treatment
+R-01,Chromatography HMI,Shared operator login prevents attribution of actions,Data integrity (ALCOA+ Attributable) failure; Part 11 observation,5,4,PR.AA-01;PR.AA-05;DE.CM-03,Mitigate
+R-02,Skid control PC,Ransomware encrypts skid PC during a purification run,Batch loss; supply disruption; possible product discard,3,5,PR.IR-01;PR.DS-11;RS.MI-01;RC.RP-01,Mitigate
+R-03,Vendor remote access,Compromised vendor credentials used to access skid,Unauthorized method changes; malware introduction,3,5,GV.SC-07;PR.AA-03;DE.CM-06,Mitigate
+R-04,Skid control PC,Unpatched/unsupported OS exploited,System compromise; loss of validated state,4,4,PR.PS-02;ID.RA-01;ID.AM-02,Mitigate
+R-05,Historian,Process data altered or deleted,Batch record cannot be reconstructed; release delay,2,5,PR.DS-01;PR.PS-04;DE.CM-03,Mitigate
+R-06,Chromatography method files,Unauthorized method edit (gradient / flow / pooling criteria),Out-of-spec product; deviation and investigation,3,4,PR.AA-05;PR.PS-01;DE.CM-03,Mitigate
+R-07,Audit trails,Audit trail disabled or not reviewed,Undetected data manipulation; regulatory finding,3,4,PR.PS-04;DE.CM-03;GV.OC-03,Mitigate
+R-08,OT network,Malware spreads from corporate IT to flat OT network,Suite-wide outage,3,5,PR.IR-01;DE.CM-01;ID.AM-03,Mitigate
+R-09,Backups,Backups missing or corrupt when needed,Extended downtime; revalidation effort,3,4,PR.DS-11;RC.RP-03,Mitigate
+R-10,Recovered systems,Restored skid used without verifying integrity,Product made on non-validated system,2,5,RC.RP-05;PR.PS-01,Mitigate
+R-11,USB / removable media,Infected USB used to transfer reports,Malware on GMP systems,3,3,PR.PS-01;DE.AE-02;PR.AT-01,Mitigate
+R-12,Roles and ownership,No clear owner for OT security tasks,Controls not maintained; slow incident response,4,3,GV.RR-02;GV.PO-01;RS.MA-01,Mitigate

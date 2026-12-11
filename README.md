@@ -1,0 +1,79 @@
+# Bioprocess CSF 2.0 Profile
+
+**A NIST Cybersecurity Framework 2.0 Current vs. Target Profile for a GMP downstream pharmaceutical purification suite, with a compliance-as-code gap scoring tool.**
+
+[![CSF 2.0 Gap Report](https://github.com/Onyx-And-Malachite/bioprocess-csf2-profile/actions/workflows/report.yml/badge.svg)](https://github.com/Onyx-And-Malachite/bioprocess-csf2-profile/actions/workflows/report.yml)
+
+![Current vs Target](reports/gap-chart.png)
+
+## Why this project
+Downstream purification (chromatography, viral inactivation, UF/DF) is where a high-value biologic batch becomes drug substance. These skids are often run by **Windows PCs and PLCs that sit outside normal IT security**, with shared logins, unsupported operating systems, and always-on vendor access. In this setting, a cyber incident isn't just an IT problem. It's a **batch loss, data integrity, and patient safety problem**.
+
+This repo applies **NIST CSF 2.0** to that environment and connects cybersecurity controls to GMP expectations (21 CFR Part 11, EU Annex 11, ALCOA+).
+
+## What's inside
+| Path | Contents |
+|---|---|
+| [`docs/01-environment.md`](docs/01-environment.md) | Fictional site, unit operations, systems, and data flow diagram |
+| [`profile/csf2-profile.yaml`](profile/csf2-profile.yaml) | 30 CSF 2.0 subcategories across all 6 functions, each with current and target maturity, evidence, owner, and gap |
+| [`risk-register/risks.csv`](risk-register/risks.csv) | 12 bioprocess-specific risk scenarios mapped to CSF subcategories |
+| [`tools/gap_report.py`](tools/gap_report.py) | Validates the data and generates the gap report and chart |
+| [`reports/gap-report.md`](reports/gap-report.md) | Generated output: function summary, top 10 priority gaps, ranked risks |
+| [`docs/02-roadmap.md`](docs/02-roadmap.md) | 30/60/90-day remediation roadmap |
+| [`docs/03-policy-access-control.md`](docs/03-policy-access-control.md) | Access control policy for GMP computerized systems |
+| [`docs/04-incident-playbook.md`](docs/04-incident-playbook.md) | Playbook for ransomware during a chromatography run, including the QA batch disposition decision |
+| [`.github/workflows/report.yml`](.github/workflows/report.yml) | CI pipeline that validates and regenerates the report on every push |
+
+## Key findings (fictional)
+- **Biggest gap: Recover.** No tested backups, gold images, or post-recovery verification before returning a skid to GMP use.
+- **Top priority: audit trail review (DE.CM-03).** It is linked to 4 risks, including data manipulation and unauthorized method edits.
+- **Structural root cause:** a flat network (PR.IR-01) and shared operator logins (PR.AA-01).
+
+See the full [gap report](reports/gap-report.md).
+
+## How it works
+```mermaid
+flowchart LR
+    A[csf2-profile.yaml] --> T[gap_report.py]
+    B[risks.csv] --> T
+    S[profile.schema.json] --> T
+    T -->|validate| C{Valid?}
+    C -->|no| F[CI fails]
+    C -->|yes| R[gap-report.md + gap-chart.png]
+```
+- **Validation:** schema check, valid CSF ID format, target ≥ current, no duplicates, and every risk's CSF reference must exist in the profile.
+- **Scoring:** priority = (target − current) × (linked risks + 1), so gaps that drive multiple risks rank first.
+- **Maturity scale (project convention):** 1 Ad hoc · 2 Partial · 3 Implemented and documented · 4 Measured and improving. CSF 2.0 Tiers describe organization-wide rigor; this per-subcategory scale is a common practitioner approach.
+
+## Run it locally
+```bash
+git clone https://github.com/Onyx-And-Malachite/bioprocess-csf2-profile.git
+cd bioprocess-csf2-profile
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python tools/gap_report.py           # validate and generate the report
+python tools/gap_report.py --check   # validate only
+```
+To run a "what if" scenario, change a `current` score in the YAML, rerun the tool, and watch the priorities shift.
+
+## Skills demonstrated
+- NIST CSF 2.0 Organizational Profiles (Govern, Identify, Protect, Detect, Respond, Recover)
+- OT/ICS security concepts (segmentation, vendor access, ISA/IEC 62443 zones)
+- GMP data integrity (Part 11, Annex 11, ALCOA+) and change control
+- Risk assessment, policy writing, and incident response planning
+- Python, YAML/JSON Schema, Git, and GitHub Actions (compliance as code)
+
+## References
+- [NIST Cybersecurity Framework 2.0 (CSWP 29)](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
+- [NIST CSF 2.0 Reference Tool](https://csrc.nist.gov/Projects/Cybersecurity-Framework/Filters#/csf/filters)
+- [21 CFR Part 11](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11)
+- [FDA Guidance: Data Integrity and Compliance with Drug CGMP](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers)
+- [NIST SP 800-82 Rev. 3: Guide to OT Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
+
+## Disclaimer
+All organizations, systems, scores, and findings are **fictional** and were created for educational and portfolio purposes. No proprietary or employer information is included.
+
+## Roadmap for this repo
+- [ ] Add a NIST AI RMF profile for an ML model that predicts chromatography column performance
+- [ ] Add an Azure / Entra ID Conditional Access design for MES users
+- [ ] Export the report to HTML via GitHub Pages

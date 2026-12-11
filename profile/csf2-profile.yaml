@@ -1,0 +1,271 @@
+# NIST CSF 2.0 Organizational Profile — Fictional "Site B" Downstream Purification Suite
+# Maturity scale (project convention, not defined by NIST):
+#   1 = Ad hoc / not performed   2 = Partially implemented, informal
+#   3 = Implemented & documented 4 = Measured, reviewed, continuously improved
+# Subcategory IDs follow the NIST CSF 2.0 Core (NIST CSWP 29). Descriptions are paraphrased.
+
+metadata:
+  organization: "Contoso BioPharma (fictional)"
+  scope: "Building 4 Downstream Purification Suite — chromatography, UF/DF, buffer prep, historian, MES interface"
+  profile_type: "Current vs. Target"
+  framework: "NIST CSF 2.0"
+  author: "Onyx-And-Malachite"
+  last_reviewed: "2026-12-11"
+  regulatory_context:
+    - "21 CFR Part 11 (electronic records / signatures)"
+    - "21 CFR Part 211 (cGMP)"
+    - "EU GMP Annex 11 (computerised systems)"
+    - "ALCOA+ data integrity principles"
+
+subcategories:
+  # ---------------- GOVERN ----------------
+  - id: GV.OC-01
+    function: GV
+    description: "Mission understood and informs cyber risk management"
+    current: 2
+    target: 4
+    owner: "Site Director / CISO"
+    evidence: "No documented link between cyber risk and patient safety / product quality"
+    gap: "Define cyber risk in terms of batch loss, data integrity, and patient safety"
+  - id: GV.OC-03
+    function: GV
+    description: "Legal, regulatory, and contractual requirements understood"
+    current: 3
+    target: 4
+    owner: "QA Compliance"
+    evidence: "Part 11 assessments exist per system; not mapped to cyber controls"
+    gap: "Map Part 11 / Annex 11 requirements to CSF subcategories"
+  - id: GV.RR-02
+    function: GV
+    description: "Cyber roles, responsibilities, and authorities established"
+    current: 1
+    target: 3
+    owner: "Site IT / OT Engineering"
+    evidence: "Unclear whether IT, Automation, or Manufacturing owns skid PCs"
+    gap: "RACI for OT assets across IT, Automation, MFG, QA"
+  - id: GV.PO-01
+    function: GV
+    description: "Cybersecurity policy established and communicated"
+    current: 2
+    target: 3
+    owner: "CISO"
+    evidence: "Corporate IT policy exists; does not address OT/GMP systems"
+    gap: "Publish GMP system access control policy (see docs/03)"
+  - id: GV.SC-07
+    function: GV
+    description: "Supplier risks identified, prioritized, assessed, and monitored"
+    current: 1
+    target: 3
+    owner: "Procurement / Automation"
+    evidence: "Skid vendors have standing remote access; no security assessments"
+    gap: "Vendor security questionnaire + remote access requirements in contracts"
+
+  # ---------------- IDENTIFY ----------------
+  - id: ID.AM-01
+    function: ID
+    description: "Inventories of hardware managed"
+    current: 2
+    target: 4
+    owner: "Automation Engineering"
+    evidence: "Equipment list in CMMS; embedded PCs/PLCs not tracked as IT assets"
+    gap: "Unified OT asset inventory incl. OS, firmware, network location"
+  - id: ID.AM-02
+    function: ID
+    description: "Inventories of software, services, and systems managed"
+    current: 2
+    target: 4
+    owner: "Automation Engineering"
+    evidence: "Chromatography software versions known only via validation docs"
+    gap: "Track software versions and support status per skid"
+  - id: ID.AM-03
+    function: ID
+    description: "Network communication and data flows documented"
+    current: 1
+    target: 3
+    owner: "OT Network"
+    evidence: "No current diagram of skid -> historian -> MES data flows"
+    gap: "Document data flows (see docs/01 diagram)"
+  - id: ID.RA-01
+    function: ID
+    description: "Vulnerabilities in assets identified and recorded"
+    current: 1
+    target: 3
+    owner: "Security Operations"
+    evidence: "No vulnerability scanning on OT segment"
+    gap: "Passive OT vulnerability monitoring; quarterly review"
+  - id: ID.RA-05
+    function: ID
+    description: "Threats, vulnerabilities, likelihoods, and impacts used to prioritize risk"
+    current: 2
+    target: 4
+    owner: "GRC"
+    evidence: "Risk register exists only for IT; see risk-register/risks.csv"
+    gap: "Maintain OT risk register with GMP impact scoring"
+
+  # ---------------- PROTECT ----------------
+  - id: PR.AA-01
+    function: PR
+    description: "Identities and credentials managed for authorized users"
+    current: 1
+    target: 4
+    owner: "Automation / IAM"
+    evidence: "Shared 'OPERATOR' login on chromatography and UF/DF HMIs"
+    gap: "Unique named accounts; AD/Entra-integrated where supported"
+  - id: PR.AA-03
+    function: PR
+    description: "Users, services, and hardware authenticated"
+    current: 2
+    target: 4
+    owner: "IAM"
+    evidence: "No MFA for remote/vendor access to OT"
+    gap: "MFA on all remote access and privileged accounts"
+  - id: PR.AA-05
+    function: PR
+    description: "Access permissions managed with least privilege and separation of duties"
+    current: 2
+    target: 4
+    owner: "QA / Automation"
+    evidence: "Operators can edit methods; no separation between method author and approver"
+    gap: "Role-based access: Operator, Supervisor, Method Admin, QA Reviewer"
+  - id: PR.AT-01
+    function: PR
+    description: "Personnel trained for general cyber tasks"
+    current: 2
+    target: 3
+    owner: "Training"
+    evidence: "Annual IT phishing training only"
+    gap: "GMP data integrity + OT cyber awareness module for MFG staff"
+  - id: PR.DS-01
+    function: PR
+    description: "Confidentiality, integrity, availability of data-at-rest protected"
+    current: 2
+    target: 4
+    owner: "Automation"
+    evidence: "Run results stored on local skid PC drives"
+    gap: "Centralized, access-controlled result storage with integrity checks"
+  - id: PR.DS-11
+    function: PR
+    description: "Backups created, protected, maintained, and tested"
+    current: 2
+    target: 4
+    owner: "IT Infrastructure"
+    evidence: "Historian backed up; skid PCs and methods not backed up; no restore test"
+    gap: "Immutable backups of skid images + methods; annual restore test"
+  - id: PR.PS-01
+    function: PR
+    description: "Configuration management practices established and applied"
+    current: 3
+    target: 4
+    owner: "Validation / Automation"
+    evidence: "GMP change control exists; security config baselines not defined"
+    gap: "Hardened baseline per skid PC, verified under change control"
+  - id: PR.PS-02
+    function: PR
+    description: "Software maintained, replaced, and removed commensurate with risk"
+    current: 1
+    target: 3
+    owner: "Automation"
+    evidence: "Skid PCs on unsupported OS; patching deferred due to validation burden"
+    gap: "Risk-based patch process with vendor-qualified patches"
+  - id: PR.PS-04
+    function: PR
+    description: "Log records generated and made available for monitoring"
+    current: 2
+    target: 4
+    owner: "Automation / SOC"
+    evidence: "Audit trails enabled in chromatography software; OS logs not collected"
+    gap: "Forward OS + application logs to central SIEM"
+  - id: PR.IR-01
+    function: PR
+    description: "Networks and environments protected from unauthorized access and usage"
+    current: 1
+    target: 4
+    owner: "OT Network"
+    evidence: "Skids on flat corporate network"
+    gap: "Segment OT per ISA/IEC 62443 zones & conduits; DMZ for historian"
+
+  # ---------------- DETECT ----------------
+  - id: DE.CM-01
+    function: DE
+    description: "Networks and network services monitored for adverse events"
+    current: 1
+    target: 3
+    owner: "SOC"
+    evidence: "No monitoring on OT network"
+    gap: "Passive OT network monitoring sensor"
+  - id: DE.CM-03
+    function: DE
+    description: "Personnel activity and technology usage monitored"
+    current: 2
+    target: 4
+    owner: "QA"
+    evidence: "Audit trail review happens only at batch release; inconsistent"
+    gap: "Risk-based periodic audit trail review procedure"
+  - id: DE.CM-06
+    function: DE
+    description: "External service provider activities monitored"
+    current: 1
+    target: 3
+    owner: "OT Network / SOC"
+    evidence: "Vendor remote sessions not logged or recorded"
+    gap: "Brokered, recorded vendor sessions with just-in-time approval"
+  - id: DE.AE-02
+    function: DE
+    description: "Potentially adverse events analyzed"
+    current: 1
+    target: 3
+    owner: "SOC"
+    evidence: "No alert triage for OT"
+    gap: "OT alert use cases (new USB device, failed logins, method change)"
+
+  # ---------------- RESPOND ----------------
+  - id: RS.MA-01
+    function: RS
+    description: "Incident response plan executed with relevant third parties"
+    current: 1
+    target: 3
+    owner: "CSIRT / MFG / QA"
+    evidence: "IT IR plan does not cover in-process batch decisions"
+    gap: "OT incident playbook incl. QA batch disposition (see docs/04)"
+  - id: RS.MA-02
+    function: RS
+    description: "Incident reports triaged and validated"
+    current: 2
+    target: 3
+    owner: "CSIRT"
+    evidence: "Triage criteria do not include GMP impact"
+    gap: "Add product quality / data integrity severity criteria"
+  - id: RS.MI-01
+    function: RS
+    description: "Incidents contained"
+    current: 1
+    target: 3
+    owner: "OT Network"
+    evidence: "No ability to isolate a single skid without impacting the suite"
+    gap: "Per-skid isolation capability via segmentation"
+
+  # ---------------- RECOVER ----------------
+  - id: RC.RP-01
+    function: RC
+    description: "Recovery portion of IR plan executed"
+    current: 1
+    target: 3
+    owner: "Automation / IT"
+    evidence: "No documented skid rebuild procedure"
+    gap: "Skid recovery runbook with gold images"
+  - id: RC.RP-03
+    function: RC
+    description: "Integrity of backups verified before use in restoration"
+    current: 1
+    target: 3
+    owner: "IT / Validation"
+    evidence: "Backups never test-restored"
+    gap: "Hash verification + restore test under protocol"
+  - id: RC.RP-05
+    function: RC
+    description: "Integrity of restored assets verified and normal status confirmed"
+    current: 1
+    target: 4
+    owner: "Validation / QA"
+    evidence: "No defined requalification scope after cyber recovery"
+    gap: "Pre-approved post-recovery verification (IQ/OQ subset) before GMP use"

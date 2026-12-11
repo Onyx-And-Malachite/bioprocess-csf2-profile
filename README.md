@@ -2,7 +2,7 @@
 
 **A NIST Cybersecurity Framework 2.0 Current vs. Target Profile for a GMP downstream pharmaceutical purification suite, with a compliance-as-code gap scoring tool.**
 
-[![CSF 2.0 Gap Report](https://github.com/Onyx-And-Malachite/Downstream-Purification-Pharmaceuticals-Process-and-CSF-2.0-NIST-Cybersecurity-GRC-Framework/actions/workflows/report.yml/badge.svg)](https://github.com/Onyx-And-Malachite/Downstream-Purification-Pharmaceuticals-Process-and-CSF-2.0-NIST-Cybersecurity-GRC-Framework/actions/workflows/report.yml)
+[![CSF 2.0 Gap Report](https://github.com/Onyx-And-Malachite/Downstream-Pharma-CSF-2.0-Cybersecurity-GRC/actions/workflows/report.yml/badge.svg)](https://github.com/Onyx-And-Malachite/Downstream-Pharma-CSF-2.0-Cybersecurity-GRC/actions/workflows/report.yml)
 
 ![Current vs Target](reports/gap-chart.png)
 
@@ -71,8 +71,8 @@ Change one number in your browser and watch the results change. Each edit trigge
 
 ## Run it locally
 ```bash
-git clone https://github.com/Onyx-And-Malachite/Downstream-Purification-Pharmaceuticals-Process-and-CSF-2.0-NIST-Cybersecurity-GRC-Framework.git
-cd Downstream-Purification-Pharmaceuticals-Process-and-CSF-2.0-NIST-Cybersecurity-GRC-Framework
+git clone https://github.com/Onyx-And-Malachite/Downstream-Pharma-CSF-2.0-Cybersecurity-GRC.git
+cd Downstream-Pharma-CSF-2.0-Cybersecurity-GRC
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python tools/gap_report.py           # validate and generate the report

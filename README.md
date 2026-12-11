@@ -43,6 +43,7 @@ flowchart LR
 ```
 - **Validation:** schema check, valid CSF ID format, target ≥ current, no duplicates, and every risk's CSF reference must exist in the profile.
 - **Scoring:** priority = (target − current) × (linked risks + 1), so gaps that drive multiple risks rank first.
+- **CSF IDs verified:** all 30 subcategory IDs were checked against the official [NIST CSF 2.0 Core (CSWP 29)](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf).
 - **Maturity scale (project convention):** 1 Ad hoc · 2 Partial · 3 Implemented and documented · 4 Measured and improving. CSF 2.0 Tiers describe organization-wide rigor; this per-subcategory scale is a common practitioner approach.
 
 ## Try it yourself (no install needed)

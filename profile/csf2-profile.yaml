@@ -2,7 +2,8 @@
 # Maturity scale (project convention, not defined by NIST):
 #   1 = Ad hoc / not performed   2 = Partially implemented, informal
 #   3 = Implemented & documented 4 = Measured, reviewed, continuously improved
-# Subcategory IDs follow the NIST CSF 2.0 Core (NIST CSWP 29). Descriptions are paraphrased.
+# Subcategory IDs follow the NIST CSF 2.0 Core (NIST CSWP 29, Feb 2024). All 30 IDs verified against
+# the official publication on 2026-12-11. Descriptions are paraphrased.
 
 metadata:
   organization: "Contoso BioPharma (fictional)"
@@ -87,7 +88,7 @@ subcategories:
     gap: "Document data flows (see docs/01 diagram)"
   - id: ID.RA-01
     function: ID
-    description: "Vulnerabilities in assets identified and recorded"
+    description: "Vulnerabilities in assets identified, validated, and recorded"
     current: 1
     target: 3
     owner: "Security Operations"
@@ -105,7 +106,7 @@ subcategories:
   # ---------------- PROTECT ----------------
   - id: PR.AA-01
     function: PR
-    description: "Identities and credentials managed for authorized users"
+    description: "Identities and credentials for authorized users, services, and hardware managed"
     current: 1
     target: 4
     owner: "Automation / IAM"
@@ -121,7 +122,7 @@ subcategories:
     gap: "MFA on all remote access and privileged accounts"
   - id: PR.AA-05
     function: PR
-    description: "Access permissions managed with least privilege and separation of duties"
+    description: "Access permissions defined in policy, managed, enforced, and reviewed, incorporating least privilege and separation of duties"
     current: 2
     target: 4
     owner: "QA / Automation"
